@@ -100,7 +100,7 @@ Below is the graph with data collected from above experiment setup.
   <img 
     width="700"
     height="400"
-    src="Images/Test-Time-Delay.png"
+    src="https://github.com/ptyn7600/PIR-motion-sensor/blob/504d44a2c7a1012011a1051d0d1e89a504bf9f54/Images/Test-Time-Delay.png"
   >
 </p>
 The average Tx time is 1.02 seconds. It gives a pretty much consistent result. A "reset time" period is also recorded. During this time, the sensor will be OFF and detects nothing. The reset time is consistent as well, which is around 4-4.5 seconds. 
