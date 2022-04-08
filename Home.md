@@ -2,7 +2,7 @@
 This is a class mini-project at Miami University to introduce to other classmates one chip that they can use in their further final project.<br/>
 
 ## Introduction
-Passive Infrared (PIR) Motion Sensor is commonly used in many applications, such as automatic doors, security alarm systems, etc. This project uses motion sensor HC-SR501 and interfaces it with the Atmega328P on the Ardunio. The code is in C language, and avr-gcc toolchain is used to compile the code. This project also characterizes some functions of the sensor to see how well the sensor performs.
+Passive Infrared (PIR) Motion Sensor is commonly used in many applications, such as automatic doors, security alarm systems, etc. This project uses motion sensor HC-SR501 and interfaces it with the Atmega328P on the Ardunio. The code is in C language, and avr-gcc toolchain is used to compile the code. It's very simple to use the sensor. So no external library is needed. To add value to this project, I will characterize some functions of the sensor to see how well the sensor performs.
 
 ## Table of Content
 * [How The HC-SR501 works](#how-the-hc-sr501-works)
@@ -123,7 +123,17 @@ The average Tx time is 2.802 seconds, which doubles the number from non-trigger 
 <br/>
 
 ## Coding 
-This is the [C file](PIR-motion-sensor.c) that you can run with Avr toolchain. The code is pretty simple, which read in the output signal from the sensor and lights up the LED if the signal is HIGH. The code includes some Design By Contracts functions to help debug the program. Comments are included in the code so that you can easily follow the logic of the code.
+This is the [C file](PIR-motion-sensor.c) that you can run with avr toolchain. The code is pretty simple, which read in the output signal from the sensor and lights up the LED if the signal is HIGH. The code includes some Design By Contracts functions to help debug the program. Comments are included in the code so that you can easily follow the logic of the code. 
+Simply, we first declare a pin that read the output signal from the output port of the sensor. Here we make pin digital 2 to read the signal:
+```
+// The senosr pin is PIN Digital 2 on arduino
+#define SENSOR_PIN  PD2
+```
+Then below is the line of code to read in the signal. This will return HIGH or LOW (~ TRUE (1) or FALSE(0)):
+```
+signal = PIND & (1 << SENSOR_PIN)
+```
+
 
 You can include the [python file](compile_script.py) in your same project to run the code easily. Here is the command line that you can run to execute the code. Note: I have 13 as my COM for my Arduino USB port.
 ```
